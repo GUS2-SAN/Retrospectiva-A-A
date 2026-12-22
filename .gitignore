@@ -1,0 +1,7 @@
+/.openai/
+.env
+.env.*
+node_modules/
+nosso-album-backup*.json
+nosso-album-*.html
+.DS_Store
