@@ -273,7 +273,7 @@ button.speech:not(:disabled):active{transform:none}
 #brand:before{content:'';display:inline-block;vertical-align:-2px;margin-right:10px;width:20px;height:18px;background:linear-gradient(#ff939b 25%,#ff4566 25% 74%,#cb2d61 74%);clip-path:polygon(10% 0,40% 0,40% 12%,60% 12%,60% 0,90% 0,90% 12%,100% 12%,100% 55%,90% 55%,90% 66%,80% 66%,80% 78%,68% 78%,68% 89%,57% 89%,57% 100%,43% 100%,43% 89%,32% 89%,32% 78%,20% 78%,20% 66%,10% 66%,10% 55%,0 55%,0 12%,10% 12%)}
 #openEditor,#soundSwitch{background:#383451;color:white;border:2px solid #797496;font:bold 14px var(--game);border-radius:0;height:36px;padding:0 9px}
 #musicCard{max-width:500px;margin-inline:auto;border-radius:0;border:3px solid var(--night)}
-.studio{--floor-base:16%;--floor-size:calc(var(--floor-base) * max(1,var(--host-scale,1)));position:relative;flex:1 0 238px;display:flex;flex-direction:column;align-items:center;background:var(--planks);--wing:clamp(12px,calc(50vw - 495px),30vw);--steel:linear-gradient(45deg,transparent 43%,#484555 44% 55%,transparent 56%),linear-gradient(-45deg,transparent 43%,#484555 44% 55%,transparent 56%)}
+.studio{--floor-base:16%;--floor-request:calc(var(--floor-base) * max(1,var(--host-scale,2)));--floor-limit:max(calc(2 * var(--floor-base)),100% - 190px);--floor-size:min(var(--floor-request),var(--floor-limit));position:relative;flex:1 0 238px;display:flex;flex-direction:column;align-items:center;background:var(--planks);--wing:clamp(12px,calc(50vw - 495px),30vw);--steel:linear-gradient(45deg,transparent 43%,#484555 44% 55%,transparent 56%),linear-gradient(-45deg,transparent 43%,#484555 44% 55%,transparent 56%)}
 .wall{position:absolute;inset:0 0 var(--floor-size);background:linear-gradient(#15755c55 1px,transparent 1px),linear-gradient(90deg,#15755c55 1px,transparent 1px),linear-gradient(#4abe99,#88f1bf);background-size:36px 36px,36px 36px,100% 100%;border-bottom:7px solid #363448;box-shadow:0 6px #60543c44}
 .curtain{position:absolute;top:0;bottom:0;width:max(var(--wing),5%);background:repeating-linear-gradient(90deg,#740e27 0 5px,#a3102c 5px 12px,#cf1936 12px 23px,#e72a40 23px 28px,#b0142b 28px 34px);border-right:4px solid #560f27;left:0}
 .curtain.r{left:auto;right:0;transform:scaleX(-1)}
@@ -308,7 +308,7 @@ button.speech:not(:disabled):active{transform:none}
 .countTV{position:absolute;right:6px;bottom:6px;padding:6px 9px;color:white;background:#16122ddc;font:bold 14px var(--game);pointer-events:none}
 .floorTV{position:relative;height:var(--floor-size);flex:none;width:min(80%,820px);display:flex;justify-content:center;align-items:flex-end}
 .floorTV .hostTV,.hostSample .hostTV{width:auto;max-width:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 4px #34233a42);animation:bobTV 1.4s steps(2) infinite alternate}
-.floorTV .hostTV{height:calc(96% * min(1,var(--host-scale,1)));position:relative;bottom:2%;flex:none}
+.floorTV .hostTV{height:calc(96% * min(1,var(--host-scale,2)));position:relative;bottom:2%;flex:none}
 @keyframes bobTV{to{transform:translateY(-4px)}}
 #dialogue{margin:27px var(--edge) 2px}
 #album .footer{padding:9px var(--edge) max(10px,env(safe-area-inset-bottom));gap:7px}
@@ -335,9 +335,9 @@ button.speech:not(:disabled):active{transform:none}
 .broadcast.hasImages .showtitle{max-height:35cqh}
 .film img{position:absolute;inset:0}
 @media(max-height:580px){#album{height:auto}.studio{min-height:280px}}
-.hostSample{--wing:6%;height:162px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:8px 9% 10px;overflow:hidden;background:var(--planks);border:3px solid var(--night)}
+.hostSample{--wing:6%;--unit:clamp(36px,7.8dvh,66px);height:calc(4 * var(--unit) + 30px);position:relative;display:flex;align-items:flex-end;justify-content:center;padding:8px 9% 10px;overflow:hidden;background:var(--planks);border:3px solid var(--night)}
 .hostSample .curtain:after{display:none}
-.hostSample .hostTV{position:relative;height:calc(66px * var(--host-scale,1))}
+.hostSample .hostTV{position:relative;height:calc(var(--unit) * var(--host-scale,2))}
 .hostSizing{display:grid;gap:4px;color:var(--night)}
 .hostSizing .scaleHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .hostSizing output{font:700 16px var(--game);color:#fff;background:#392564;padding:4px 9px}
@@ -616,7 +616,7 @@ html.boot,html.boot body,html.boot .app{background:#000}
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
 const fresh=()=>({
-  presenterHeight:100,ending:{photos:['','']},year:'2026',names:'Nós dois',coverTitle:'Nosso ano,',coverEm:'nosso amor.',subtitle:'Uma coleção de pequenos momentos que fizeram o nosso ano tão especial.',coverPhotos:['',''],coverMusic:null,letterMusic:null,
+  presenterScaleVersion:2,presenterHeight:100,ending:{photos:['','']},year:'2026',names:'Nós dois',coverTitle:'Nosso ano,',coverEm:'nosso amor.',subtitle:'Uma coleção de pequenos momentos que fizeram o nosso ano tão especial.',coverPhotos:['',''],coverMusic:null,letterMusic:null,
   memories:[
     {id:'m1',date:'Capítulo 1',title:'O começo de tudo.',message:'O ano mal tinha começado, e já tinha tanto de nós nele. Que sorte a minha ter você por perto.',photos:['']},
     {id:'m2',date:'Capítulo 2',title:'Nossas pequenas aventuras.',message:'Não importa o destino. O melhor de cada aventura sempre foi a sua companhia.',photos:['','']},
@@ -642,7 +642,7 @@ function thumb(m){return validVideoId(m?.videoId)?ytThumb(m.videoId):m?.cover||'
 function timeParam(value){if(value==null||value==='')return null;let t=String(value).trim();if(/^\d+(?:\.\d+)?$/.test(t))return Math.max(0,Math.floor(Number(t)));let p=t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);return p&&p.slice(1).some(Boolean)?Number(p[1]||0)*3600+Number(p[2]||0)*60+Number(p[3]||0):null}
 function parseYoutubeLink(input){try{let raw=input.trim();if(!/^https?:\/\//i.test(raw))raw='https://'+raw;const u=new URL(raw),domain=u.hostname.toLowerCase();if(!['http:','https:'].includes(u.protocol))return null;const hosts=['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'];let id='';if(domain==='youtu.be'||domain==='www.youtu.be')id=u.pathname.split('/')[1];else if(hosts.includes(domain)){if(u.pathname==='/watch')id=u.searchParams.get('v');else{const parts=u.pathname.split('/').filter(Boolean);if(['shorts','embed','live','v'].includes(parts[0]))id=parts[1]}}id=validVideoId(id);if(!id)return null;const hash=new URLSearchParams(u.hash.replace(/^#/,''));const start=timeParam(u.searchParams.get('t')||u.searchParams.get('start')||hash.get('t'))||0;const end=timeParam(u.searchParams.get('end'));return {id,start,end:end!=null&&end>start?end:null}}catch{return null}}
 function validMusic(m){if(!m||typeof m!=='object')return null;const yt=isYT(m),src=yt?'':validAudio(m.src);if(!yt&&!src)return null;const duration=Number.isFinite(+m.duration)&&+m.duration>0?+m.duration:0;const start=Math.max(0,Number.isFinite(+m.start)?+m.start:0);const safeStart=duration?Math.min(start,Math.max(0,duration-.25)):start;const end=m.end!=null&&m.end!==''&&Number.isFinite(+m.end)&&+m.end>safeStart?Math.min(+m.end,duration||Infinity):null;return {kind:yt?'youtube':'file',...(yt?{videoId:m.videoId}:{src,videoId:validVideoId(m.videoId)}),title:clean(m.title,150)||(yt?'Música do YouTube':'Nossa música'),artist:clean(m.artist,100),cover:yt?'':validImg(m.cover),fileName:yt?'':clean(m.fileName,250),duration,start:safeStart,end:end!=null&&end>safeStart?end:null}}
-function validate(o){if(!o||!Array.isArray(o.memories)||!Array.isArray(o.coverPhotos))throw Error('Arquivo inválido');const d=fresh();d.dialogue=readStyle(o.dialogue);d.presenter=validImg(o.presenter);d.presenterHeight=hostHeight(o.presenterHeight);for(const key of Object.keys(effectInfo))d[key]=effectSettings(o[key]);d.fonts=readFonts(o.fonts);Object.assign(d,photoPrefs(o));for(const k of ['year','names','coverTitle','coverEm','subtitle','letterTitle','letter','signature'])d[k]=clean(o[k],k==='letter'?6000:600);d.coverPhotos=[0,1].map(i=>validImg(o.coverPhotos[i]));const end=o.ending||{};d.ending={...photoPrefs(end),photos:Array.isArray(end.photos)?end.photos.slice(0,4).map(validImg):['','']};d.coverMusic=validMusic(o.coverMusic);d.letterMusic=validMusic(o.letterMusic);d.memories=o.memories.slice(0,30).map((m,i)=>({...photoPrefs(m),id:'mem'+Date.now()+i,date:clean(m.date,100),title:clean(m.title,150),message:clean(m.message,3000),photos:(Array.isArray(m.photos)?m.photos.slice(0,4):['']).map(validImg),music:validMusic(m.music)}));return d}
+function validate(o){if(!o||!Array.isArray(o.memories)||!Array.isArray(o.coverPhotos))throw Error('Arquivo inválido');const d=fresh();d.dialogue=readStyle(o.dialogue);d.presenter=validImg(o.presenter);d.presenterHeight=readHostHeight(o);for(const key of Object.keys(effectInfo))d[key]=effectSettings(o[key]);d.fonts=readFonts(o.fonts);Object.assign(d,photoPrefs(o));for(const k of ['year','names','coverTitle','coverEm','subtitle','letterTitle','letter','signature'])d[k]=clean(o[k],k==='letter'?6000:600);d.coverPhotos=[0,1].map(i=>validImg(o.coverPhotos[i]));const end=o.ending||{};d.ending={...photoPrefs(end),photos:Array.isArray(end.photos)?end.photos.slice(0,4).map(validImg):['','']};d.coverMusic=validMusic(o.coverMusic);d.letterMusic=validMusic(o.letterMusic);d.memories=o.memories.slice(0,30).map((m,i)=>({...photoPrefs(m),id:'mem'+Date.now()+i,date:clean(m.date,100),title:clean(m.title,150),message:clean(m.message,3000),photos:(Array.isArray(m.photos)?m.photos.slice(0,4):['']).map(validImg),music:validMusic(m.music)}));return d}
 function dbOpen(){return new Promise((resolve,reject)=>{const req=indexedDB.open(key,1);req.onupgradeneeded=()=>req.result.createObjectStore('album');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 function dbGet(){return new Promise((resolve,reject)=>{const tx=db.transaction('album','readonly');const req=tx.objectStore('album').get('data');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function save(){if(standalone)return true;clearTimeout(saveTimer);try{if(db){await new Promise((resolve,reject)=>{const tx=db.transaction('album','readwrite');tx.objectStore('album').put(data,'data');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}else localStorage.setItem(key,JSON.stringify(data));dirty=false;const s=$('#saveStatus');if(s)s.textContent='Alterações salvas neste navegador.';return true}catch(err){const s=$('#saveStatus');if(s)s.textContent='Não foi possível salvar. Exporte um backup para guardar as mudanças.';return false}}
@@ -816,7 +816,7 @@ function speechBox(style){
  const portrait=el('span','portrait'),copy=el('span','speech-copy'),name=el('span','speaker',style.name||'Mimo'),more=el('span','more'),measure=el('span','measure');
  measure.setAttribute('aria-hidden','true');portrait.setAttribute('aria-hidden','true');
  const avatar=el(style.image?'img':'canvas');
- if(style.image){avatar.src=style.image;avatar.alt=''}else{avatar.width=31;avatar.height=29;catFace(avatar,false)}
+ if(style.image){loadSprite(avatar,style.image);avatar.alt=''}else{avatar.width=31;avatar.height=29;catFace(avatar,false)}
  portrait.append(avatar);b.append(portrait,name,copy,more,measure);
  return {b,copy,name,more,measure,face:open=>{if(!style.image)catFace(avatar,open)}}
 }
@@ -904,8 +904,28 @@ function showSpeech(text){
  ui.b.onclick=()=>$('#next').click();layout();if(window.ResizeObserver){observer=new ResizeObserver(layout);observer.observe(ui.copy)}
 }
 async function readPortrait(file){
- if(!file.type.startsWith('image/'))throw Error('Escolha uma imagem.');
- const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight)),c=el('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/png')}finally{URL.revokeObjectURL(url)}
+ if(!/^image\/(png|webp|jpeg|gif)$/i.test(file.type))throw Error('Escolha uma imagem.');
+ // Store the source bytes. Changing the slider only changes the rendered size.
+ const src=await new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(reader.error);
+  reader.onload=()=>resolve(reader.result);
+  reader.readAsDataURL(file)
+ });
+ const img=new Image();img.src=src;await img.decode();
+ return src
+}
+function loadSprite(img,src){
+ function sharpen(){
+  if(!img.naturalWidth||!img.naturalHeight)return;
+  const scale=Math.min(img.clientWidth/img.naturalWidth,img.clientHeight/img.naturalHeight);
+  img.style.imageRendering=scale*(window.devicePixelRatio||1)>1?'pixelated':'auto'
+ }
+ img.onload=()=>{
+  sharpen();
+  if(window.ResizeObserver)new ResizeObserver(sharpen).observe(img)
+ };
+ img.src=src
 }
 function narratorEditor(root,refreshHost){
  let d=data.dialogue||(data.dialogue=defaults());const {s}=section('Personagem e diálogo');s.classList.add('dialog-settings');root.append(s);
@@ -975,14 +995,22 @@ function choice(parent,title,options,value,onChange){
  select.onchange=()=>{onChange(select.value);changed()};label.append(select);parent.append(label);return select
 }
 function hostHeight(value){
- return Number.isFinite(value)?Math.max(50,Math.min(200,Math.round(value))):100
+ return Number.isFinite(value)?Math.max(25,Math.min(200,Math.round(value*2)/2)):100
+}
+function readHostHeight(album){
+ const height=album.presenterHeight;
+ // Keep previous custom sizes. Old defaults and the former maximum now share 100%.
+ if(album.presenterScaleVersion===2)return hostHeight(height);
+ if(!Number.isFinite(height)||height===100||height<50||height>200)return 100;
+ return height/2
 }
 function sizeHost(node){
- node.style.setProperty('--host-scale',hostHeight(data.presenterHeight)/100)
+ // The CSS unit is still the original height of the stage floor.
+ node.style.setProperty('--host-scale',hostHeight(data.presenterHeight)/50)
 }
 function hostSprite(){
  const pic=data.presenter||readStyle(data.dialogue).image;
- if(pic){const host=el('img','hostTV');host.src=pic;host.alt='Apresentador';return host}
+ if(pic){const host=el('img','hostTV');loadSprite(host,pic);host.alt='Apresentador';return host}
  const host=bitmapTV('hostTV',31,29,()=>{});catFace(host,false);return host
 }
 function floorTV(){
@@ -1126,16 +1154,16 @@ function stageEditor(root){
  sample.setAttribute('aria-label','Prévia do apresentador no palco');
  const sizing=el('div','hostSizing'),head=el('div','scaleHeader'),foot=el('div','scaleFooter');
  const slider=el('input'),value=el('output'),title=el('label','','Altura no palco');
- slider.type='range';slider.min='50';slider.max='200';slider.step='1';slider.id='presenterHeight';
+ slider.type='range';slider.min='25';slider.max='200';slider.step='0.5';slider.id='presenterHeight';
  title.htmlFor=slider.id;value.setAttribute('for',slider.id);
  function updateSize(){
   const height=hostHeight(data.presenterHeight);
-  slider.value=height;value.textContent=height+'%';slider.setAttribute('aria-valuetext',height+'%');
+  slider.value=height;value.textContent=height.toLocaleString('pt-BR')+'%';slider.setAttribute('aria-valuetext',value.textContent);
   sizeHost(sample)
  }
  function resize(height){data.presenterHeight=height;updateSize();changed()}
  slider.oninput=()=>resize(Number(slider.value));
- head.append(title,value);foot.append(el('span','','50%'),action('Restaurar 100%',()=>resize(100)),el('span','','200%'));
+ head.append(title,value);foot.append(el('span','','25%'),action('Restaurar 100%',()=>resize(100)),el('span','','200%'));
  sizing.append(head,slider,foot);
  function refresh(){
   sample.replaceChildren(el('div','curtain'),el('div','curtain r'),hostSprite());
