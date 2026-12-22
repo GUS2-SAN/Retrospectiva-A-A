@@ -86,7 +86,7 @@
 .primary{background:#472038;color:#fff6e8;flex:1;padding:12px 20px}
 .primary:hover{background:#6b2e50}
 .secondary{background:transparent;color:#592743;border:1px solid #59274370;padding:12px 18px}
-.secondary:hover{background:#ffffff40}.footnote{text-align:center;font-size:11px;color:#795466;margin:0}
+.secondary:hover{background:#ffffff40}
 .chapter{font-size:11px;font-weight:700;letter-spacing:.09em;color:#815368;text-align:center;margin:0}
 .animate{animation:enter .42s cubic-bezier(.15,.75,.25,1) both}@keyframes enter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.app{padding:0;background:#f4bec8;min-height:100dvh}.album{width:100%;height:100dvh;min-height:100dvh;max-height:100dvh;border-radius:0;box-shadow:none}.header{padding-top:max(13px,env(safe-area-inset-top))}.cover-title{font-size:clamp(52px,14.8vw,73px)}}
@@ -198,7 +198,9 @@
 .yt-preview-info strong{font-size:14px;overflow-wrap:anywhere}
 .yt-preview-info .yt-external{white-space:normal}
 @media(max-width:380px){.yt-inputs{flex-direction:column;align-items:stretch}.yt-preview-card{align-items:flex-start}.yt-preview-thumb{width:100px;flex-basis:100px}.yt-frame{min-height:200px}}
-.topbar .brand{margin-right:auto}
+.topbar .brand{margin-right:auto;display:flex;align-items:center;min-width:0;white-space:normal}
+.topbar .brand span{text-wrap:balance;line-height:1.12}
+.topbar .brand:before,.topbar button{flex:none;white-space:nowrap}
 #soundSwitch{display:flex;align-items:center;justify-content:center;gap:5px;min-width:40px;height:36px;padding:0 10px;border-radius:40px;background:#4b2037;color:#fff6ea;font-size:13px;font-weight:650}
 #musicCard{position:absolute;top:100%;left:18px;right:18px;margin:7px 0 0;background:#fff9f2;box-shadow:0 6px 22px #35182a25;z-index:6;pointer-events:none}
 .header:has(#ytPanel:not([hidden])) #musicCard{position:relative;inset:auto;margin-top:6px}
@@ -312,8 +314,7 @@ button.speech:not(:disabled):active{transform:none}
 @keyframes bobTV{to{transform:translateY(-4px)}}
 #dialogue{margin:27px var(--edge) 2px}
 #album .footer{padding:9px var(--edge) max(10px,env(safe-area-inset-bottom));gap:7px}
-.chapter,.footnote{color:#433755;font:bold 14px var(--game)}
-.footnote{font-size:12px}
+.chapter{color:#433755;font:bold 14px var(--game)}
 .primary,.secondary,.mini,.upload-label{border-radius:0;font-family:var(--game);font-weight:bold}
 .primary,.secondary{border:3px solid #18152b;background:var(--mint);color:#15142b;box-shadow:inset 0 3px #cffff0,inset 0 -4px #3caf90,0 2px #141428;padding:9px 12px;font-size:16px}
 .secondary{background:#fff9df;box-shadow:inset 0 -4px #dca767,0 2px #141428}
@@ -324,7 +325,7 @@ button.speech:not(:disabled):active{transform:none}
 .edit-section{border:3px solid #26243a;border-radius:0;box-shadow:5px 5px #398172}
 .editor :is(input,textarea,select,.edit-photo,.music-settings,.dialog-settings,.mini,.upload-label){border-radius:0!important}
 @media(max-width:760px){.curtain:after{display:none}.broadcast{width:87%}.lamp{width:18px;height:17px}.topbar{gap:5px}#openEditor{padding-inline:5px;font-size:12px}}
-@media(max-height:700px){#album .footnote{display:none}#album .footer{gap:5px}.broadcast{top:40px}#dialogue{margin-top:23px}.nav button{min-height:41px}}
+@media(max-height:700px){#album .footer{gap:5px}.broadcast{top:40px}#dialogue{margin-top:23px}.nav button{min-height:41px}}
 @media(prefers-reduced-motion:reduce){.cloud.a{left:0}.cloud.b{left:58%}}
 #stage{overflow:hidden}
 .showtitle{overflow:auto;justify-content:safe center}
@@ -365,7 +366,7 @@ button.speech:not(:disabled):active{transform:none}
 .edit-section .photoSlot input[type=text]{padding:9px}
 @container (max-aspect-ratio: 4/5){.group2{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}.group3 .frameTV:first-child{grid-row:auto;grid-column:span 2}}
 @media(max-width:460px){.fontFields,.edit-photo-grid{grid-template-columns:minmax(0,1fr)}}
-#album :is(#openEditor,#soundSwitch,#brand,#next,#prev,#hint,#chapter){font-family:var(--font-all)}
+#album :is(#openEditor,#soundSwitch,#brand,#next,#prev,#chapter){font-family:var(--font-all)}
 .frameTV{position:relative;cursor:zoom-in;border:0;text-align:center}
 .frameTV .photoArea{flex:1;min-height:0;position:relative;overflow:hidden;background:#262142;isolation:isolate}
 .frameTV .photoArea img{position:absolute;inset:0;width:100%;height:100%;background:transparent;object-fit:contain}
@@ -465,7 +466,6 @@ button,summary,.upload-label,.track-upload,.frameTV{touch-action:manipulation}
  #album .chapter{font-size:13px;letter-spacing:.04em}
  #album .nav{gap:8px}
  #album .nav button{min-height:50px;padding:8px 10px;font-size:16px}
- #album .footnote{display:none}
  #album .more{bottom:4px}
  #album:has(#ytPanel:not([hidden])){height:auto;min-height:100dvh}
  #album:has(#ytPanel:not([hidden])) #stage{min-height:310px}
@@ -489,8 +489,9 @@ button,summary,.upload-label,.track-upload,.frameTV{touch-action:manipulation}
 @media(orientation:landscape) and (max-height:550px){
  #album:not(:has(#ytPanel:not([hidden]))){display:grid;height:100dvh;min-height:320px;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr);grid-template-rows:auto 1fr auto;--edge:10px}
  #album .header{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left))}
- #album .progress{flex:1;margin:0}
- #album .brand{display:none}
+ #album .progress{flex:1;margin:0;min-width:0;overflow-x:auto;scrollbar-width:none}
+ #album .progress button{min-width:24px}
+ #album #brand{font-size:14px;letter-spacing:0}
  #album #stage{grid-column:1;grid-row:2/4;min-height:0}
  #album .studio{flex:1 0 100%;min-height:0;--floor-base:15%}
  #album .broadcast{top:35px;width:89%}
@@ -499,7 +500,7 @@ button,summary,.upload-label,.track-upload,.frameTV{touch-action:manipulation}
  #album .speech-copy{height:4.14em}
  #album .footer{grid-column:2;gap:5px;padding:5px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 10px}
  #album .nav button{font-size:14px;min-height:46px;padding:6px}
- #album .chapter,#album .footnote{display:none}
+ #album .chapter{display:none}
  #editor .editor-bar{padding-block:3px}
  #editor .editor-footer{display:none}
  #editor .editor-body{padding-top:8px}
@@ -529,12 +530,13 @@ html.boot,html.boot body,html.boot .app{background:#000}
 }
 #album[data-opening] :is(.header,.footer,#dialogue){visibility:hidden}
 #album[data-opening="talk"] :is(#dialogue,.footer){visibility:visible;z-index:12}
-#album[data-opening="talk"] :is(.chapter,.footnote){visibility:hidden}
 #album[data-opening="talk"] #dialogue{animation:dialogIn .18s steps(4) both}
 #album[data-opening="reveal"]::after{animation:houseLights 1.8s steps(6) both}
 #album[data-opening="reveal"] :is(.header,.footer,#dialogue){visibility:visible;animation:interfaceOn 1.8s steps(5) both}
 #album[data-opening="reveal"] .pixelBeam{animation:beamOut 1s steps(6) both}
 @keyframes beamOut{to{opacity:0}}
+.broadcast.outgoing{pointer-events:none;z-index:0}
+.recapEdge{position:absolute;inset:0;pointer-events:none;z-index:3;background:var(--mint)}
 @keyframes dialogIn{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 #titleScreen{position:fixed;inset:0;z-index:32;display:grid;place-items:center;background:#000}
 #phonesTip{position:absolute;top:calc(50% + 52px);width:calc(100% - 24px);margin:0;text-align:center;color:#dedede;font:14px/1.45 var(--game);text-wrap:balance}
@@ -586,10 +588,10 @@ html.boot,html.boot body,html.boot .app{background:#000}
 <p id="phonesTip">recomendado o uso de fones de ouvido</p>
 </section>
 <main class="app">
-<article class="album cover" id="album" aria-label="Nossa retrospectiva">
+<article class="album cover" id="album" aria-labelledby="brand">
   <header class="header">
     <nav class="progress" id="progress" aria-label="Capítulos"></nav>
-    <div class="topbar"><div class="brand" id="brand">nosso álbum ♡</div><button id="soundSwitch" type="button" hidden aria-label="Tocar música">♪</button><button class="editor-open" id="openEditor" type="button">Editar álbum</button></div>
+    <div class="topbar"><div class="brand" id="brand"><span>THE A+A RECAP 2026</span></div><button id="soundSwitch" type="button" hidden aria-label="Tocar música">♪</button><button class="editor-open" id="openEditor" type="button">Editar álbum</button></div>
     <div class="music-card" id="musicCard" hidden aria-label="Trilha sonora atual">
       <div id="musicArt" class="music-art" aria-hidden="true">♪</div>
       <div class="music-info"><div class="music-title" id="musicTitle"></div><div class="music-byline" id="musicByline"></div><div class="music-track" aria-hidden="true"><span class="music-progress" id="musicProgress"></span></div></div>
@@ -602,9 +604,8 @@ html.boot,html.boot body,html.boot .app{background:#000}
   </header>
   <section class="stage" id="stage" aria-live="polite" aria-atomic="true" tabindex="-1"></section>
   <section id="dialogue" aria-label="Fala do personagem" hidden></section><footer class="footer">
-    <p class="chapter" id="chapter"></p>
+    <p class="chapter" id="chapter" hidden>Um último recadinho</p>
     <div class="nav"><button class="secondary" type="button" id="prev">Voltar</button><button class="primary" type="button" id="next">Começar nossa história</button></div>
-    <p class="footnote" id="hint">Use os botões ou deslize</p>
   </footer>
 </article>
 </main>
@@ -892,7 +893,7 @@ function showSpeech(text){
  function draw(){
   clearInterval(timer);timer=0;ui.copy.textContent='';ui.more.textContent='';ui.b.classList.remove('speaking');
   $('#next').textContent=page<pages.length-1?'Continuar fala':endLabel;
-  $('#prev').hidden=!index&&!page;$('#hint').textContent='Toque na caixa para completar ou avançar a fala';
+  $('#prev').hidden=!index&&!page;
   ui.b.setAttribute('aria-label',style.name+'. '+pages[page]+'. Mostrar fala completa');
   if(!style.speed||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
   const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('pt-BR').segment(pages[page]),x=>x.segment):Array.from(pages[page]);let i=0;ui.b.classList.add('speaking');
@@ -1425,18 +1426,47 @@ function studioTV(cover,letter){
  tv.append(el('div','glass'));panel.append(tv,floor);
  alignScreen(panel,tv,floor);return panel
 }
-function render(animate=true){index=Math.max(0,Math.min(total()-1,index));const album=$('#album'),stage=$('#stage'),progress=$('#progress');progress.replaceChildren();for(let i=0;i<total();i++){const p=el('button',i===index?'current':i<index?'done':'');p.type='button';p.setAttribute('aria-label',i===0?'Capa':i===total()-1?'Carta final':('Memória '+i));if(i===index)p.setAttribute('aria-current','step');p.addEventListener('click',()=>goto(i));progress.append(p)}
+// Reveal the new screen in steps, leaving the presenter and soundtrack in place.
+function transitionScreen(panel,previous,direction){
+ if(!previous||!previous.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const tv=panel.querySelector('.broadcast');
+ const edge=el('div','recapEdge');
+ edge.setAttribute('aria-hidden','true');
+ tv.append(edge);
+ previous.inert=true;
+ previous.setAttribute('aria-hidden','true');
+ previous.classList.add('outgoing');
+ tv.after(previous);
+ // Identical polygon vertices keep the block edges square at each animation step.
+ const offsets=[0,2,1,3,2,4,3,1,2,0,2,3,1,2,4,2];
+ function mask(progress){
+  const x=n=>(direction>0?n:100-n)+'%';
+  const line=offsets.flatMap((offset,i)=>{
+   const left=x(progress+offset*3);
+   return [left+' '+i*6.25+'%',left+' '+(i+1)*6.25+'%']
+  });
+  return 'polygon('+[x(104)+' 0%',...line,x(104)+' 100%'].join(',')+')'
+ }
+ const frames=[{clipPath:mask(-15)},{clipPath:mask(104)}];
+ for(const [node,delay] of [[previous,0],[edge,24]]){
+  const wipe=node.animate(frames,{duration:336,delay,easing:'steps(14,end)',fill:'both'});
+  wipe.onfinish=wipe.oncancel=()=>node.remove()
+ }
+}
+function render(direction=0){index=Math.max(0,Math.min(total()-1,index));const album=$('#album'),stage=$('#stage'),progress=$('#progress');progress.replaceChildren();for(let i=0;i<total();i++){const p=el('button',i===index?'current':i<index?'done':'');p.type='button';p.setAttribute('aria-label',i===0?'Capa':i===total()-1?'Carta final':('Memória '+i));if(i===index)p.setAttribute('aria-current','step');p.addEventListener('click',()=>goto(i));progress.append(p)}
   const isCover=index===0,isLetter=index===total()-1;
   albumFonts(album);album.className='album '+(isCover?'cover':isLetter?'letter':'memory'+((index-1)%5+1));
-  $('#brand').textContent='Nosso álbum';$('#openEditor').hidden=standalone;
-  $('#chapter').textContent=isCover?'Nossa retrospectiva '+data.year:isLetter?'Um último recadinho':('Memória '+index+' de '+data.memories.length);
-  $('#prev').hidden=isCover;$('#next').textContent=isCover?'Começar nossa história':isLetter?'Reviver mais uma vez':'Continuar  ♡';$('#hint').textContent=isCover?'Use os botões ou deslize':isLetter?'O nosso próximo capítulo ainda está por vir.':'Deslize para navegar entre as memórias';
+  $('#openEditor').hidden=standalone;
+  $('#chapter').hidden=!isLetter;
+  $('#prev').hidden=isCover;$('#next').textContent=isCover?'Começar nossa história':isLetter?'Reviver mais uma vez':'Continuar  ♡';
+  const previous=direction&&stage.querySelector('.broadcast');
   const panel=studioTV(isCover,isLetter);
   stage.replaceChildren(panel);stage.scrollTop=0;const active=progress.children[index];if(active&&progress.scrollWidth>progress.clientWidth)progress.scrollLeft=active.offsetLeft-progress.offsetLeft-(progress.clientWidth-active.offsetWidth)/2;
   if(opening){const box=$('#dialogue');box.hidden=false;box.replaceChildren(speechBox(data.dialogue||defaults()).b);return}
+  transitionScreen(panel,previous,direction);
   showSpeech(isCover?data.subtitle:isLetter?[data.letter,data.signature].filter(Boolean).join('\n\n'):data.memories[index-1].message);
 }
-function goto(i){if(i===index){syncTrack(true);return}index=i;render();syncTrack(true,true)}
+function goto(i){if(i===index){syncTrack(true);return}const direction=i>index||(i===0&&index===total()-1)?1:-1;index=i;render(direction);syncTrack(true,true)}
 function advance(dir){if(opening){introStep?.(dir);return}if(speechSession?.step(dir)){syncTrack(true);return}if(dir<0&&!index)return;goto(dir>0&&index===total()-1?0:index+dir)}
 $('#next').onclick=()=>advance(1);$('#prev').onclick=()=>advance(-1);
 document.addEventListener('keydown',e=>{if(!$('#titleScreen').hidden||document.querySelector('dialog[open]')||!$('#editor').hidden||e.target.closest('button,input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'&&!$('#prev').hidden){e.preventDefault();$('#prev').click()}});
