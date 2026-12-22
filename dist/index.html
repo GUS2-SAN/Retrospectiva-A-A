@@ -215,8 +215,8 @@
 .speech{--portrait:clamp(68px,23vw,108px);--size:17px;position:relative;isolation:isolate;text-align:left;display:block;width:100%;background:linear-gradient(125deg,#ffffff0c,transparent 70%),var(--box);color:var(--words);border:2px solid var(--trim);outline:3px solid #331c33;outline-offset:0;box-shadow:0 5px 0 #331c3366,inset 0 0 0 3px var(--box),inset 0 0 0 4px color-mix(in srgb,var(--trim) 50%,transparent);border-radius:10px;padding:20px 15px 21px calc(var(--portrait) + 9px);font-family:var(--sans);font-size:var(--size);line-height:1.38;cursor:pointer;touch-action:manipulation}
 button.speech:not(:disabled):active{transform:none}
 .speech:focus-visible{outline:3px solid #a03c65;outline-offset:4px}
-.speech .portrait{position:absolute;bottom:5px;left:3px;width:var(--portrait);height:calc(100% + 28px);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-.portrait img,.portrait canvas{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 0 #230f233d);transform-origin:bottom}
+.speech .portrait{position:absolute;top:6px;bottom:6px;left:3px;width:var(--portrait);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.portrait img,.portrait canvas{width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 3px 0 #230f233d);transform-origin:center}
 .portrait canvas{image-rendering:pixelated}
 .speaking .portrait{animation:talk .38s steps(2) infinite}
 @keyframes talk{50%{transform:translateY(-3px)}}
