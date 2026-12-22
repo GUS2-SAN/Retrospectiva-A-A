@@ -5,3 +5,7 @@ node_modules/
 nosso-album-backup*.json
 nosso-album-*.html
 .DS_Store
+.vercel/
+*.bin
+/vercel-viewer/private/
+/aa-recap-2026/

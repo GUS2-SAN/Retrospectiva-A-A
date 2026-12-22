@@ -1,0 +1,6 @@
+{
+  "name": "aa-recap-2026",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" }
+}

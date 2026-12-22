@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": { "api/album.js": { "includeFiles": "private/album.bin" } },
+  "rewrites": [
+    { "source": "/", "destination": "/api/album" },
+    { "source": "/assistir", "destination": "/api/album" }
+  ]
+}

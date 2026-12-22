@@ -23,3 +23,19 @@ Este repositório é público. Guarde os backups, os álbuns personalizados e as
 ## Hospedagem
 
 Para hospedagem estática, use `dist/` como diretório público. O vínculo com o projeto privado do Sites fica fora deste repositório. Publicar o código aqui não ativa o GitHub Pages.
+
+## Versão para espectadores na Vercel
+
+A pasta `vercel-viewer/` contém a função que exige autenticação HTTP Basic no navegador. O arquivo exportado é protegido localmente com AES-256-GCM e scrypt e enviado apenas para a hospedagem. O usuário da janela é `amor`. A senha e o conteúdo do álbum ficam fora do repositório.
+
+Para publicar uma atualização no mesmo endereço, edite o álbum no navegador de origem ou importe um backup no editor. Baixe o HTML final e guarde-o fora do repositório. Use Node.js 24 e uma pasta de saída exclusiva. Exemplo com PowerShell 7 na raiz do projeto, ajustando o nome do arquivo baixado antes de executar
+
+```powershell
+$arquivo = Join-Path $HOME 'Downloads/nosso-album-2026.html'
+Read-Host 'Senha do álbum' -MaskInput | node vercel-viewer/prepare.mjs "$arquivo" aa-recap-2026
+if ($LASTEXITCODE -eq 0) {
+    npx vercel deploy ./aa-recap-2026 --prod --project aa-recap-2026
+}
+```
+
+Confirme a conta e o projeto de destino na Vercel. Use sempre o mesmo projeto e domínio de produção para preservar o QR Code. A publicação é manual. Alterações no editor só chegam aos espectadores depois de exportar e publicar a nova versão. Não faça upload do HTML original, do JSON ou da pasta gerada para o GitHub.
