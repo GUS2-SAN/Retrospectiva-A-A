@@ -557,6 +557,23 @@ html.boot,html.boot body,html.boot .app{background:#000}
 @keyframes readyTV{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){#album[data-wait] #next:after{display:none}}
 @keyframes dialogIn{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+#endScreen{position:fixed;inset:0;z-index:32;display:grid;background:#0b0a12;color:white;overflow:auto;isolation:isolate}
+#staticTV,#endScreen:before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#staticTV{image-rendering:pixelated;opacity:.46}
+#endScreen:before{content:"";z-index:0;background:repeating-linear-gradient(#03010d55 0 1px,transparent 1px 4px),radial-gradient(ellipse,#080519da 4%,#15122a52 58%,#000b)}
+.signOff{position:relative;margin:auto;display:grid;justify-items:center;gap:clamp(18px,4dvh,36px);padding:max(22px,env(safe-area-inset-top)) 0 max(26px,env(safe-area-inset-bottom));width:min(87vw,560px);text-align:center}
+.signOff .tvIcon{width:clamp(74px,14dvh,126px);filter:drop-shadow(0 6px #090719)}
+#endTitle{margin:0;width:100%;font:1000 min(9.6vw,60px)/1.18 var(--font-heading);text-transform:uppercase;text-shadow:-2px 0 #d81c65,2px 0 #00b7ac,0 5px #090719}
+#endTitle canvas{display:block;width:100%;image-rendering:pixelated;filter:drop-shadow(-2px 0 #f62e71) drop-shadow(2px 0 #0fd0c0) drop-shadow(0 5px #090719)}
+#restartShow{display:flex;gap:12px;align-items:center;justify-content:center;min-height:54px;min-width:min(100%,190px);margin-top:clamp(4px,2dvh,20px);padding:10px 22px;font:700 18px var(--font-all);touch-action:manipulation}
+#restartShow svg{width:20px;fill:currentColor}
+#restartShow:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(max-height:480px){
+ .signOff{width:min(84vw,80dvh,420px);gap:12px;padding-block:14px}
+ .signOff .tvIcon{width:16dvh}
+ #endTitle{font-size:min(9vw,9dvh)}
+ #restartShow{margin-top:0;min-height:46px}
+}
 #titleScreen{position:fixed;inset:0;z-index:32;display:grid;place-items:center;background:#000}
 #phonesTip{position:absolute;top:calc(50% + 52px);width:calc(100% - 24px);margin:0;text-align:center;color:#dedede;font:14px/1.45 var(--game);text-wrap:balance}
 #startShow{background:#000;color:#fff;border:3px solid #fff;padding:16px 38px;font:bold 22px var(--game);letter-spacing:.08em;text-transform:uppercase;min-height:60px;touch-action:manipulation}
@@ -605,6 +622,25 @@ html.boot,html.boot body,html.boot .app{background:#000}
 <section id="titleScreen" aria-label="Abertura">
 <button id="startShow" type="button" aria-describedby="phonesTip" disabled>Iniciar</button>
 <p id="phonesTip">recomendado o uso de fones de ouvido</p>
+</section>
+<section id="endScreen" aria-labelledby="endTitle" hidden>
+  <canvas id="staticTV" aria-hidden="true"></canvas>
+  <div class="signOff">
+    <svg class="tvIcon" viewBox="0 0 36 32" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#d5d2ec" d="M8 0h2v2H8zm2 2h2v2h-2zm2 2h2v2h-2zm2 2h6V4h2V2h2V0h2v2h-2v2h-2v2h-2v3h-6z"/>
+      <path fill="#8580aa" d="M4 29h6v3H4zm22 0h6v3h-6zM0 12h36v16h-2v2H2v-2H0z"/>
+      <path fill="#eeebff" d="M2 8h32v2h2v15h-2v2H2v-2H0V10h2z"/>
+      <path fill="#231c3d" d="M5 10h19v2h2v11h-2v2H5v-2H3V12h2zm24 1h4v4h-4zm0 6h4v4h-4z"/>
+      <path fill="#82f2c1" d="M29 23h4v2h-4z"/>
+      <path fill="#ff4c77" d="M10 13h4v2h2v-2h4v2h2v3h-2v2h-2v2h-2v1h-2v-1h-2v-2h-2v-2H8v-3h2z"/>
+      <path fill="#ffbfd2" d="M10 15h2v2h-2z"/>
+    </svg>
+    <h1 id="endTitle" aria-label="Fim da transmissão">Fim da transmissão</h1>
+    <button type="button" id="restartShow" class="primary">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2h2V1h7v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V9h3v2h2v1h5v-1h2V5h-2V4H6v1h2v2H1z"/></svg>
+      Reiniciar
+    </button>
+  </div>
 </section>
 <main class="app">
 <article class="album cover" id="album" aria-labelledby="brand">
@@ -1301,6 +1337,64 @@ function pixelLight(){
  }
  })
 }
+// A small noise buffer keeps the CRT effect inexpensive on phones.
+function startStatic(){
+ const canvas=$('#staticTV'),ctx=canvas.getContext('2d',{alpha:false});
+ if(!ctx)return;
+ const scale=Math.max(2,canvas.clientWidth/480,canvas.clientHeight/480);
+ canvas.width=Math.ceil(canvas.clientWidth/scale);
+ canvas.height=Math.ceil(canvas.clientHeight/scale);
+ const frame=ctx.createImageData(canvas.width,canvas.height);
+ function draw(){
+  if(document.hidden)return;
+  for(let i=0;i<frame.data.length;i+=4){
+   const v=Math.random()*255;
+   frame.data[i]=frame.data[i+1]=frame.data[i+2]=v;frame.data[i+3]=255
+  }
+  ctx.putImageData(frame,0,0)
+ }
+ draw();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)return setInterval(draw,90)
+}
+function endLogo(){
+ const letters={F:[31,16,16,30,16,16,16],I:[31,4,4,4,4,4,31],M:[17,27,21,21,17,17,17],D:[30,17,17,17,17,17,30],A:[14,17,17,31,17,17,17],T:[31,4,4,4,4,4,4],R:[30,17,17,30,20,18,17],N:[17,25,25,21,19,19,17],S:[15,16,16,14,1,1,30],O:[14,17,17,17,17,17,14]};
+ return bitmapTV('endLogo',65,20,d=>{
+  ['FIM DA','TRANSMISSÃO'].forEach((line,row)=>[...line].forEach((letter,j)=>{
+   const x=(row?0:15)+j*6;
+   if(letter==='Ã'){
+    d(x,11,'white');d(x+1,10,'white',2);d(x+2,11,'white',2);d(x+4,10,'white')
+   }
+   letters[letter==='Ã'?'A':letter]?.forEach((bits,y)=>{
+    for(let k=0;k<5;k++)if(bits&(16>>k))d(x+k,y+row*13,'white')
+   })
+  }))
+ })
+}
+const endScreen=$('#endScreen');
+let staticTimer;
+function endShow(){
+ speechSession?.stop();speechSession=null;
+ clearInterval(slideTV);beginSlides=null;
+ stopEffects();stopAlbum();paintCard();
+ stageObserver?.disconnect();
+ $('.app').hidden=true;
+ albumFonts(endScreen);
+ const title=$('#endTitle');
+ title.textContent='Fim da transmissão';
+ if(!data.fonts?.heading&&!data.fonts?.all)title.replaceChildren(endLogo());
+ endScreen.hidden=false;
+ staticTimer=startStatic();
+ $('#restartShow').focus({preventScroll:true})
+}
+$('#restartShow').onclick=()=>{
+ if(endScreen.hidden)return;
+ clearInterval(staticTimer);
+ endScreen.hidden=true;
+ $('.app').hidden=false;
+ index=0;
+ unlockVoice();
+ startShow(performance.now())
+};
 function readyShow(){
  const screen=$('#titleScreen'),button=$('#startShow');
  button.disabled=false;
@@ -1578,7 +1672,7 @@ function render(direction=0){index=Math.max(0,Math.min(total()-1,index));const a
   albumFonts(album);album.className='album '+(isCover?'cover':isLetter?'letter':'memory'+((index-1)%5+1));
   $('#openEditor').hidden=standalone;
   $('#chapter').hidden=!isLetter;
-  $('#prev').hidden=isCover;$('#next').textContent=isCover?'Começar nossa história':isLetter?'Reviver mais uma vez':'Continuar  ♡';
+  $('#prev').hidden=isCover;$('#next').textContent=isCover?'Começar nossa história':isLetter?'Encerrar transmissão':'Continuar  ♡';
   const previous=direction&&stage.querySelector('.broadcast');
   const animate=previous?.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const panel=studioTV(isCover,isLetter,animate?screenReady:0);
@@ -1588,13 +1682,23 @@ function render(direction=0){index=Math.max(0,Math.min(total()-1,index));const a
   showSpeech(isCover?data.subtitle:isLetter?[data.letter,data.signature].filter(Boolean).join('\n\n'):data.memories[index-1].message);
   if(direction)holdNavigation(animate?1500:750);
 }
-function goto(i){if(ignoreNavigation()||opening)return;if(i===index){syncTrack(true);return}const direction=i>index||(i===0&&index===total()-1)?1:-1;index=i;render(direction);syncTrack(true,true)}
-function advance(dir){if(opening){introStep?.(dir);return}if(speechSession?.step(dir)){syncTrack(true);return}if(dir<0&&!index)return;goto(dir>0&&index===total()-1?0:index+dir)}
+function goto(i){if(!endScreen.hidden||ignoreNavigation()||opening)return;if(i===index){syncTrack(true);return}const direction=i>index||(i===0&&index===total()-1)?1:-1;index=i;render(direction);syncTrack(true,true)}
+function advance(dir){
+ if(!endScreen.hidden)return;
+ if(opening){introStep?.(dir);return}
+ if(speechSession?.step(dir)){syncTrack(true);return}
+ if(dir<0&&!index)return;
+ if(dir>0&&index===total()-1){
+  if(!ignoreNavigation())endShow();
+  return
+ }
+ goto(index+dir)
+}
 $('#album').addEventListener('keydown',e=>{
  if(e.repeat&&['Enter',' '].includes(e.key)&&e.target.closest('.nav,.progress,#dialogue'))e.preventDefault()
 });
 $('#next').onclick=()=>advance(1);$('#prev').onclick=()=>advance(-1);
-document.addEventListener('keydown',e=>{if(!$('#titleScreen').hidden||document.querySelector('dialog[open]')||!$('#editor').hidden||e.target.closest('button,input,textarea,select'))return;if(e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'&&!$('#prev').hidden){e.preventDefault();$('#prev').click()}});
+document.addEventListener('keydown',e=>{if(!endScreen.hidden||!$('#titleScreen').hidden||document.querySelector('dialog[open]')||!$('#editor').hidden||e.target.closest('button,input,textarea,select'))return;if(e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'&&!$('#prev').hidden){e.preventDefault();$('#prev').click()}});
 const stage=$('#stage');horizontalSwipe(stage,advance);
 function textfield(parent,label,obj,key,multiline=false,max=600){const wrapper=el('label','',label),field=el(multiline?'textarea':'input');if(!multiline)field.type='text';field.value=obj[key]||'';field.maxLength=max;field.addEventListener('input',()=>{obj[key]=field.value;changed()});wrapper.append(field);parent.append(wrapper);return wrapper}
 function action(text,fn,cls='mini'){const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b}
