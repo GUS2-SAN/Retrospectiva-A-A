@@ -562,7 +562,6 @@ html.boot,html.boot body,html.boot .app{background:#000}
 #staticTV{image-rendering:pixelated;opacity:.46}
 #endScreen:before{content:"";z-index:0;background:repeating-linear-gradient(#03010d55 0 1px,transparent 1px 4px),radial-gradient(ellipse,#080519da 4%,#15122a52 58%,#000b)}
 .signOff{position:relative;margin:auto;display:grid;justify-items:center;gap:clamp(18px,4dvh,36px);padding:max(22px,env(safe-area-inset-top)) 0 max(26px,env(safe-area-inset-bottom));width:min(87vw,560px);text-align:center}
-.signOff .tvIcon{width:clamp(74px,14dvh,126px);filter:drop-shadow(0 6px #090719)}
 #endTitle{margin:0;width:100%;font:1000 min(9.6vw,60px)/1.18 var(--font-heading);text-transform:uppercase;text-shadow:-2px 0 #d81c65,2px 0 #00b7ac,0 5px #090719}
 #endTitle canvas{display:block;width:100%;image-rendering:pixelated;filter:drop-shadow(-2px 0 #f62e71) drop-shadow(2px 0 #0fd0c0) drop-shadow(0 5px #090719)}
 #restartShow{display:flex;gap:12px;align-items:center;justify-content:center;min-height:54px;min-width:min(100%,190px);margin-top:clamp(4px,2dvh,20px);padding:10px 22px;font:700 18px var(--font-all);touch-action:manipulation}
@@ -570,7 +569,6 @@ html.boot,html.boot body,html.boot .app{background:#000}
 #restartShow:focus-visible{outline:3px solid white;outline-offset:4px}
 @media(max-height:480px){
  .signOff{width:min(84vw,80dvh,420px);gap:12px;padding-block:14px}
- .signOff .tvIcon{width:16dvh}
  #endTitle{font-size:min(9vw,9dvh)}
  #restartShow{margin-top:0;min-height:46px}
 }
@@ -626,15 +624,6 @@ html.boot,html.boot body,html.boot .app{background:#000}
 <section id="endScreen" aria-labelledby="endTitle" hidden>
   <canvas id="staticTV" aria-hidden="true"></canvas>
   <div class="signOff">
-    <svg class="tvIcon" viewBox="0 0 36 32" shape-rendering="crispEdges" aria-hidden="true">
-      <path fill="#d5d2ec" d="M8 0h2v2H8zm2 2h2v2h-2zm2 2h2v2h-2zm2 2h6V4h2V2h2V0h2v2h-2v2h-2v2h-2v3h-6z"/>
-      <path fill="#8580aa" d="M4 29h6v3H4zm22 0h6v3h-6zM0 12h36v16h-2v2H2v-2H0z"/>
-      <path fill="#eeebff" d="M2 8h32v2h2v15h-2v2H2v-2H0V10h2z"/>
-      <path fill="#231c3d" d="M5 10h19v2h2v11h-2v2H5v-2H3V12h2zm24 1h4v4h-4zm0 6h4v4h-4z"/>
-      <path fill="#82f2c1" d="M29 23h4v2h-4z"/>
-      <path fill="#ff4c77" d="M10 13h4v2h2v-2h4v2h2v3h-2v2h-2v2h-2v1h-2v-1h-2v-2h-2v-2H8v-3h2z"/>
-      <path fill="#ffbfd2" d="M10 15h2v2h-2z"/>
-    </svg>
     <h1 id="endTitle" aria-label="Fim da transmissão">Fim da transmissão</h1>
     <button type="button" id="restartShow" class="primary">
       <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2h2V1h7v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V9h3v2h2v1h5v-1h2V5h-2V4H6v1h2v2H1z"/></svg>
