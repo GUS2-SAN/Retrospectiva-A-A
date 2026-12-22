@@ -538,16 +538,16 @@ html.boot,html.boot body,html.boot .app{background:#000}
 .broadcast.outgoing{pointer-events:none;z-index:0}
 /* A short station break, entirely inside the TV. */
 .recapEdge,.recapBreak{position:absolute;inset:3px;pointer-events:none;z-index:4;background:var(--mint)}
-.recapBreak{display:grid;place-items:center;background:repeating-linear-gradient(#12093222 0 1px,transparent 1px 4px),radial-gradient(ellipse,#55239e,#211247 75%);padding-bottom:min(20cqh,var(--host-clearance,0px))}
-.recapBadge{position:relative;display:grid;place-items:center;width:min(26cqw,33cqh);aspect-ratio:1;filter:drop-shadow(0 4px #130d38)}
+.recapBreak{container-type:size;display:grid;place-items:center;background:repeating-linear-gradient(#12093222 0 1px,transparent 1px 4px),radial-gradient(ellipse,#55239e,#211247 75%);padding-bottom:min(20cqh,var(--host-clearance,0px))}
+.recapBadge{position:relative;display:grid;place-items:center;width:min(60cqw,74cqh);aspect-ratio:1;filter:drop-shadow(0 4px #130d38)}
 .recapHeart{width:80%;height:72%;margin:0;background:linear-gradient(#ffb5c9 25%,#ff4566 25% 72%,#cd244c 72%)}
+.recapBadge:has(.recapSprite){width:min(60cqw,112cqh);height:min(60cqw,74cqh);aspect-ratio:auto}
 .recapSprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
-.recapBreak.spriteSample{position:relative;inset:auto;z-index:auto;height:162px;padding:0;overflow:hidden;border:4px solid #434157}
+.recapBreak.spriteSample{position:relative;inset:auto;z-index:auto;height:200px;padding:0;overflow:hidden;border:4px solid #434157}
 .spriteSample + .mini-actions .mini{min-height:44px}
-.spriteSample .recapBadge{width:min(86px,45%)}
-.recapBadge:before,.recapBadge:after{content:"";position:absolute;width:21%;aspect-ratio:1;background:#ffe486;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
-.recapBadge:before{left:-28%;top:50%}
-.recapBadge:after{right:-25%;top:14%;background:var(--mint)}
+.recapBadge:before,.recapBadge:after{content:"";position:absolute;width:13%;aspect-ratio:1;background:#ffe486;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.recapBadge:before{left:-18%;top:50%}
+.recapBadge:after{right:-18%;top:14%;background:var(--mint)}
 #album[data-wait] button[aria-disabled="true"]{cursor:default}
 #album[data-wait] .speech[aria-disabled] .more{visibility:hidden}
 #album[data-wait] .nav button[aria-disabled]{filter:saturate(.48);transform:none}
